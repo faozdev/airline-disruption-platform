@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: airline-postgres
+
+    environment:
+      POSTGRES_DB: airline
+      POSTGRES_USER: airline
+      POSTGRES_PASSWORD: airline
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  rabbitmq:
+    image: rabbitmq:management
+    container_name: airline-rabbitmq
+
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+    environment:
+      RABBITMQ_DEFAULT_USER: airline
+      RABBITMQ_DEFAULT_PASS: airline
+
+volumes:
+  postgres_data:

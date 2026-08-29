@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: airline-disruption-platform
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/airline
+    username: airline
+    password: airline
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+    properties:
+      hibernate:
+        format_sql: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: airline
+    password: airline
